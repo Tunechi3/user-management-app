@@ -1,0 +1,16 @@
+<div class="container">
+    <h2 style="text-align: center;">User List</h2>
+    
+    <div *ngIf="isLoading" class="loading">Loading users...</div>
+    
+    <div *ngIf="!isLoading" class="user-grid">
+      <div *ngFor="let user of users" class="user-card">
+        <h3>{{ user.name }}</h3>
+        <p>{{ user.email }}</p>
+        <p>{{ user.company.name }}</p>
+        <button (click)="viewProfile(user.id)" class="btn btn-primary">
+          View Profile
+        </button>
+      </div>
+    </div>
+  </div>
